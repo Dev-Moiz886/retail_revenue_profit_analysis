@@ -71,31 +71,33 @@ The final step reads through all the calculated numbers and writes a short, huma
 ```text
 retail-revenue-profit-analysis/
 │
-├── retail_revenue_profit_analysis.py
-├── requirements.txt
-├── README.md
-│
-├── data/
-│   ├── raw/
-│   │   └── Sample - Superstore.xls
-│   └── cleaned/
-│       └── superstore_cleaned.csv
-│
 ├── figures/
-│   ├── 01_revenue_by_category.png
-│   ├── 02_profit_by_category.png
-│   ├── 03_top_products_by_revenue.png
-│   ├── 04_monthly_revenue_profit_trend.png
-│   ├── 05_correlation_heatmap.png
-│   ├── 06_revenue_vs_profit.png
-│   └── interactive_category_performance.html
+│   ├── profit/
+│   │   ├── 02_profit_by_category.png
+│   │   └── 03_top_products_by_revenue.png
+│   ├── relationships/
+│   │   ├── 05_correlation_heatmap.png
+│   │   └── 06_revenue_vs_profit.png
+│   └── revenue/
+│       ├── 01_revenue_by_category.png
+│       ├── 04_monthly_revenue_profit_trend.png
+│       └── interactive_category_performance.html
 │
-└── tables/
-    ├── kpis.csv
-    ├── category_performance.csv
-    ├── top_20_products.csv
-    ├── monthly_performance.csv
-    └── business_insights.txt
+├── reports/
+│   └── retail_revenue_profit_report.pdf
+│
+├── tables/
+│   ├── business_insights.txt
+│   ├── category_performance.csv
+│   ├── kpis.csv
+│   ├── monthly_performance.csv
+│   └── top_products.csv
+│
+├── .gitignore
+├── LICENSE
+├── README.md
+├── requirements.txt
+└── retail_revenue_profit_analysis.py
 ```
 
 ## 🖼️ Sample Output
@@ -193,14 +195,15 @@ Quantity and Discount are optional but recommended, and Order ID / Customer ID m
 
 | Output | Location |
 |---|---|
-| Cleaned dataset | `data/cleaned/superstore_cleaned.csv` |
 | Key performance indicators | `tables/kpis.csv` |
 | Category performance table | `tables/category_performance.csv` |
-| Top 20 products by revenue | `tables/top_20_products.csv` |
+| Top products by revenue | `tables/top_products.csv` |
 | Monthly performance table | `tables/monthly_performance.csv` |
 | Plain-English business report | `tables/business_insights.txt` |
-| 6 static charts | `figures/*.png` |
-| 1 interactive chart | `figures/interactive_category_performance.html` |
+| PDF business report | `reports/retail_revenue_profit_report.pdf` |
+| Profit-related charts | `figures/profit/*.png` |
+| Correlation & relationship charts | `figures/relationships/*.png` |
+| Revenue & trend charts + interactive chart | `figures/revenue/` |
 
 ## 🔮 Future Improvements
 
