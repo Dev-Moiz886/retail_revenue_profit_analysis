@@ -1,566 +1,221 @@
-# 📊 Retail Revenue & Profit Analysis
+# 📊 Retail Revenue & Profit Analysis — Turning Raw Sales Data Into Real Business Decisions
 
-<p align="center">
-  <strong>A complete Python-based retail analytics project for understanding revenue, profitability, product performance, and business trends.</strong>
-</p>
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Cleaning-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge)
+![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white" alt="Pandas">
-  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?logo=numpy&logoColor=white" alt="NumPy">
-  <img src="https://img.shields.io/badge/Matplotlib-Visualization-11557C" alt="Matplotlib">
-  <img src="https://img.shields.io/badge/Seaborn-Visualization-4C72B0" alt="Seaborn">
-  <img src="https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?logo=plotly&logoColor=white" alt="Plotly">
-</p>
+Every retail business sits on top of thousands of transaction rows, and buried inside those rows is the answer to a question every owner keeps asking: **which products are actually making money, and which ones are quietly draining it?**
 
-<p align="center">
-  <em>Data Cleaning • Exploratory Analysis • KPI Analysis • Profitability • Visualization • Business Insights</em>
-</p>
+This project answers exactly that. Feed it a Superstore-style sales dataset, and it cleans the mess, digs through every order, and hands back a full profit story — categories ranked by performance, top-selling products, month-by-month trends, and a plain-English business report that reads like it was written by an analyst, not a machine.
 
----
+No dashboards to configure, no manual pivot tables. Just run one script and the numbers do the talking.
 
-## 📌 Project Overview
+## 🎯 What This Project Solves
 
-**Retail Revenue & Profit Analysis** is an end-to-end data analytics project built with Python using the **Sample Superstore** retail dataset.
+Raw retail exports are almost never analysis-ready. Column names are inconsistent, dates arrive as text, discounts and quantities have gaps, and duplicate rows sneak in. Before anyone can trust a single number, that mess has to be fixed first.
 
-The project transforms raw retail transaction data into a structured analytical dataset and then evaluates business performance from multiple perspectives, including:
+This project handles that entire journey — from a messy `.xls`/`.xlsx`/`.csv` file straight through to a finished, chart-backed report — without a single manual spreadsheet edit.
 
-- Revenue and profit performance
-- Profit margins
-- Category performance
-- Product performance
-- Monthly revenue and profit trends
-- Loss-making transactions
-- Relationships between sales, profit, quantity, and discount
-- Actionable business observations
+## 🚀 Key Features
 
-The project is designed not only to produce charts, but to follow a complete analytics workflow:
+- **🧹 Automated Data Cleaning** — standardizes column names, strips whitespace, fixes blank/None values, parses dates, converts numeric fields, and removes duplicates automatically.
+- **🛡️ Data Quality Reporting** — tracks exactly how many rows were loaded, how many duplicates were removed, and how many were dropped for missing essentials, so nothing gets cleaned silently.
+- **📈 Feature Engineering on Autopilot** — generates year, month, quarter, and year-month fields, plus a calculated profit margin percentage and a Profitable / Loss-making / Break-even tag for every single order.
+- **🏆 Category & Product Breakdown** — ranks every category and product by revenue and profit so the best and worst performers are obvious at a glance.
+- **📆 Monthly Trend Tracking** — calculates month-over-month revenue growth to catch seasonal spikes and slow periods.
+- **🖼️ Six Ready-to-Use Charts** — revenue by category, profit by category, top 10 products, monthly trend, a correlation heatmap, and a revenue-vs-profit scatter plot to spot loss-making orders instantly.
+- **🌐 One Interactive Plotly Chart** — an HTML chart you can open in a browser and hover through, perfect for presentations or a portfolio.
+- **🩺 Auto-Generated Business Insights** — the script writes an actual insights report (`business_insights.txt`) in plain language, complete with recommended next actions, not just raw numbers.
 
-**Raw Data → Cleaning → Feature Engineering → KPI Analysis → Business Analysis → Visualization → Insights**
+## ⚙️ How The Pipeline Works
 
----
+**1. Load the raw file**
+The script reads the dataset from `data/raw/`, works with `.csv`, `.xlsx`, or `.xls`, and falls back to the first sheet if the expected sheet name isn't found.
 
-## 🎯 Objectives
+**2. Clean it properly**
+Column names get converted to snake_case, text fields get trimmed and normalized, dates get parsed, numeric columns get coerced, exact duplicates get dropped, and rows missing critical fields (sales, profit, order date, product name, category) get removed. Quantity and discount gaps get filled with the median instead of just being deleted.
 
-The main objectives of this project are to:
+**3. Engineer the features that matter**
+Once the data is clean, the script adds time-based fields (year, month, quarter) and calculates profit margin percentage plus a profit status label for every order.
 
-1. Prepare the raw retail dataset for reliable analysis.
-2. Measure the company's overall revenue and profitability.
-3. Identify high-performing and low-performing product categories.
-4. Identify products generating the highest revenue.
-5. Analyze revenue and profit trends over time.
-6. Detect loss-making order lines.
-7. Examine relationships between key numerical variables.
-8. Generate structured outputs that can support business decision-making.
+**4. Calculate the core KPIs**
+Total revenue, total profit, overall profit margin, order count, unique customers, and average order value — the numbers every retail report needs first.
 
----
+**5. Break it down by category and product**
+Groups the data to show exactly which categories and products are pulling their weight and which ones are eating into margins.
 
-## 🔎 Key Business Questions
+**6. Track the trend over time**
+Aggregates everything by month and calculates the percentage growth from one month to the next.
 
-This analysis focuses on practical questions such as:
+**7. Build the visuals**
+Six static charts get saved automatically to `figures/`, plus one interactive HTML chart for deeper exploration.
 
-- What is the total revenue generated?
-- What is the total profit and overall profit margin?
-- How many orders and customers are represented in the dataset?
-- What is the average order value?
-- Which category generates the highest profit?
-- Which category has the weakest profitability?
-- Which products generate the highest revenue?
-- How does revenue and profit change month by month?
-- How significant are loss-making order lines?
-- What relationship exists between revenue and profit?
-- Which areas deserve further investigation before making pricing, marketing, or inventory decisions?
+**8. Write the business insights**
+The final step reads through all the calculated numbers and writes a short, human-readable report — best category, weakest category, top product, how much revenue is coming from loss-making orders, and a set of recommended actions.
 
----
+## 🧠 Tech Stack
 
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
+| Category | Technology |
 |---|---|
-| **Python** | Core programming and analysis |
-| **Pandas** | Data loading, cleaning, transformation, aggregation |
-| **NumPy** | Numerical calculations and feature engineering |
-| **Matplotlib** | Static data visualization |
-| **Seaborn** | Statistical visualization |
-| **Plotly Express** | Interactive visualization |
-| **Jupyter Notebook** | Exploratory analysis and documentation |
+| Programming Language | Python |
+| Data Handling | Pandas, NumPy |
+| Static Visualization | Matplotlib, Seaborn |
+| Interactive Visualization | Plotly Express |
+| File Handling | pathlib, re |
+| Input Formats | CSV, XLSX, XLS |
 
----
-
-## 📂 Project Structure
-
-The repository is organized around the reproducible Python analysis script, generated outputs, data, and final report.
+## 📁 Project Structure
 
 ```text
-retail_revenue_profit_analysis/
+retail-revenue-profit-analysis/
+│
+├── retail_revenue_profit_analysis.py
+├── requirements.txt
+├── README.md
 │
 ├── data/
 │   ├── raw/
 │   │   └── Sample - Superstore.xls
-│   │
 │   └── cleaned/
 │       └── superstore_cleaned.csv
 │
 ├── figures/
-│   ├── revenue/
-│   ├── profit/
-│   └── relationships/
+│   ├── 01_revenue_by_category.png
+│   ├── 02_profit_by_category.png
+│   ├── 03_top_products_by_revenue.png
+│   ├── 04_monthly_revenue_profit_trend.png
+│   ├── 05_correlation_heatmap.png
+│   ├── 06_revenue_vs_profit.png
+│   └── interactive_category_performance.html
 │
-├── tables/
-│   ├── category_performance.csv
-│   ├── top_20_products.csv
-│   ├── monthly_performance.csv
-│   ├── kpis.csv
-│   └── business_insights.txt
-│
-├── reports/
-│   └── retail_revenue_profit_report.pdf
-│
-├── retail_revenue_profit_analysis.py
-├── README.md
-├── requirements.txt
-└── .gitignore
+└── tables/
+    ├── kpis.csv
+    ├── category_performance.csv
+    ├── top_20_products.csv
+    ├── monthly_performance.csv
+    └── business_insights.txt
 ```
 
-> **Note:** The Python script creates the generated analysis outputs automatically. The exact output filenames should match the files currently committed to the repository.
+## 🖼️ Sample Output
 
----
+Here's what a run through the pipeline actually produces on a Superstore-style dataset. These numbers come from a sample run, so the exact figures will shift depending on the dataset used, but the structure of the output stays exactly the same.
 
-## 🔄 Analysis Workflow
+**Key Performance Indicators**
 
-```text
-                 ┌──────────────────────┐
-                 │   Raw Superstore Data │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │    Data Loading      │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │    Data Cleaning     │
-                 │  • Missing Values    │
-                 │  • Duplicates        │
-                 │  • Data Types        │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │ Feature Engineering  │
-                 │ • Year / Month       │
-                 │ • Quarter            │
-                 │ • Profit Margin      │
-                 │ • Profit Status      │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │     KPI Analysis     │
-                 └──────────┬───────────┘
-                            │
-                 ┌──────────┴───────────┐
-                 ▼                      ▼
-       ┌──────────────────┐    ┌──────────────────┐
-       │ Category Analysis│    │ Product Analysis │
-       └────────┬─────────┘    └────────┬─────────┘
-                │                       │
-                └───────────┬───────────┘
-                            ▼
-                 ┌──────────────────────┐
-                 │ Monthly Trend &     │
-                 │ Relationship Analysis│
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │    Visualization     │
-                 └──────────┬───────────┘
-                            │
-                            ▼
-                 ┌──────────────────────┐
-                 │  Business Insights   │
-                 └──────────────────────┘
-```
-
----
-
-## 🧹 Data Preparation
-
-The script performs several data-quality operations before analysis.
-
-### Cleaning steps
-
-- Standardizes column names using `snake_case`.
-- Removes leading and trailing whitespace from text fields.
-- Normalizes blank values.
-- Converts date fields to datetime.
-- Converts numerical fields to numeric types.
-- Detects and removes exact duplicate rows.
-- Removes rows missing essential analytical fields.
-- Fills missing `quantity` and `discount` values using their median.
-- Fills selected categorical/customer fields with `Unknown`.
-- Reports the number of rows before and after cleaning.
-
-The cleaned dataset is saved to:
-
-```text
-data/cleaned/superstore_cleaned.csv
-```
-
----
-
-## 🧮 Feature Engineering
-
-Additional analytical features are created from the cleaned dataset.
-
-| Feature | Description |
+| KPI | Value |
 |---|---|
-| `year` | Year extracted from the order date |
-| `month` | Numeric month |
-| `month_name` | Three-letter month name |
-| `year_month` | Year-month period used for trend analysis |
-| `quarter` | Quarter derived from the order date |
-| `profit_margin_pct` | Profit as a percentage of sales |
-| `profit_status` | Profitable, Loss-making, or Break-even |
+| Total Revenue | $861,819 |
+| Total Profit | $46,736 |
+| Profit Margin | 5.42% |
+| Orders | 2,608 |
+| Customers | 400 |
+| Average Order Value | $330 |
 
-The `profit_status` classification is based directly on the sign of profit:
+**Category Performance**
 
-- **Profitable** → profit > 0
-- **Loss-making** → profit < 0
-- **Break-even** → profit = 0
+| Category | Revenue | Profit | Margin |
+|---|---|---|---|
+| Technology | $485,784 | $55,799 | 11.49% |
+| Office Supplies | $93,668 | $14,530 | 15.51% |
+| Furniture | $282,367 | -$23,594 | -8.36% |
 
----
+![Revenue by Category](figures/revenue/01_revenue_by_category.png)
 
-## 📈 Key Performance Indicators
+![Profit by Category](figures/profit/02_profit_by_category.png)
 
-The project calculates the following high-level KPIs:
+![Top 10 Products by Revenue](figures/profit/03_top_products_by_revenue.png)
 
-| KPI | Description |
-|---|---|
-| **Total Revenue** | Sum of all sales |
-| **Total Profit** | Sum of all profit |
-| **Profit Margin** | Total profit as a percentage of total revenue |
-| **Orders** | Unique orders when `order_id` is available |
-| **Customers** | Unique customers when `customer_id` is available |
-| **Average Order Value** | Total revenue divided by order count |
+![Monthly Revenue and Profit Trend](figures/revenue/04_monthly_revenue_profit_trend.png)
 
-The results are exported to:
+![Correlation Heatmap](figures/relationships/05_correlation_heatmap.png)
 
-```text
-tables/kpis.csv
-```
+![Revenue vs Profit Scatter](figures/relationships/06_revenue_vs_profit.png)
 
----
+## 🩺 Auto-Generated Business Insights
 
-## 🏷️ Category Performance
+This is the part that makes the project feel less like a script and more like an analyst. Once every number is calculated, the pipeline writes a short report straight into `tables/business_insights.txt`. A sample from a real run looks like this:
 
-Each category is evaluated using:
+- Total revenue is $861,819 and total profit is $46,736 (5.4% overall margin).
+- Technology is the highest-profit category, generating $55,799 at an 11.5% margin.
+- Furniture has the lowest total profit at -$23,594 — its discounts and product mix need a closer look before more marketing spend goes there.
+- Loss-making order lines make up 36.7% of total revenue, which is a big enough chunk to justify auditing discount policy.
+- The report closes with five concrete recommended actions, from setting discount guardrails to breaking the analysis down further by region and segment.
 
-- Total sales
-- Total profit
-- Number of orders
-- Profit margin
+## 📦 Installation
 
-The results are sorted by total profit to make category-level performance easier to compare.
-
-Output:
-
-```text
-tables/category_performance.csv
-```
-
-This analysis helps identify categories that are not only strong in revenue, but also financially attractive from a profitability perspective.
-
----
-
-## 📦 Product Performance
-
-Products are analyzed using:
-
-- Revenue
-- Profit
-- Quantity, when available
-- Profit margin
-
-The project ranks products by revenue and exports the top 20 products:
-
-```text
-tables/top_20_products.csv
-```
-
-A key principle of this analysis is that **high revenue does not automatically mean high profitability**. Products with strong sales but weak or negative margins should be investigated before increasing promotional or inventory investment.
-
----
-
-## 📅 Monthly Performance
-
-Monthly analysis evaluates:
-
-- Revenue
-- Profit
-- Month-over-month revenue growth
-
-Output:
-
-```text
-tables/monthly_performance.csv
-```
-
-This makes it possible to identify changes in business performance over time and provides a basis for investigating seasonal patterns.
-
----
-
-## 📊 Visualizations
-
-The project generates six main static visualizations:
-
-### 1. Revenue by Category
-Shows the revenue contribution of each product category.
-
-### 2. Profit by Category
-Compares category-level profitability and highlights negative-profit categories.
-
-### 3. Top 10 Products by Revenue
-Ranks the highest-revenue products while using profit as an additional visual dimension.
-
-### 4. Monthly Revenue & Profit Trend
-Shows how revenue and profit change over time.
-
-### 5. Correlation Heatmap
-Examines relationships among available numerical variables such as:
-
-- Sales
-- Profit
-- Quantity
-- Discount
-
-### 6. Revenue vs. Profit
-Visualizes the relationship between sales and profit and helps identify loss-making transactions.
-
-Generated charts are stored in:
-
-```text
-figures/
-```
-
-The project also generates an interactive Plotly visualization:
-
-```text
-figures/interactive_category_performance.html
-```
-
----
-
-## 💡 Automated Business Insights
-
-The analysis script automatically generates a business-insights file based on the calculated results.
-
-It evaluates:
-
-- Total revenue and profit
-- Overall profit margin
-- Highest-profit category
-- Highest-revenue product
-- Lowest-profit category
-- Revenue associated with loss-making order lines
-- Revenue movement between the first and last month
-
-The script also produces recommended areas for further investigation, including:
-
-1. Prioritizing consistently profitable categories and products.
-2. Establishing discount guardrails for loss-making products.
-3. Reviewing high-revenue but low-margin products.
-4. Considering recurring monthly and quarterly demand patterns.
-5. Further breaking down results by region, segment, and sub-category.
-
-Output:
-
-```text
-tables/business_insights.txt
-```
-
----
-
-## 📋 Data Quality Reporting
-
-The script tracks important data-quality metrics during cleaning, including:
-
-- Rows loaded
-- Exact duplicates removed
-- Rows removed due to missing essential fields
-- Rows remaining after cleaning
-- Remaining missing values
-
-This makes the transformation process more transparent and reproducible.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure Python is installed on your system.
-
-### 1. Clone the repository
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/retail-revenue-profit-analysis.git
+git clone https://github.com/Dev-Moiz886/retail-revenue-profit-analysis.git
 cd retail-revenue-profit-analysis
 ```
 
-### 2. Create a virtual environment
-
-**Windows:**
+**2. Create a virtual environment**
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 ```
 
-**macOS / Linux:**
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install dependencies
+**3. Install the dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Add the raw dataset
+**4. Add the dataset**
 
-Place the Superstore Excel file at:
+Download the "Sample - Superstore" dataset from Tableau Public (or use your own retail dataset with the same core columns) and place it inside `data/raw/`.
 
-```text
-data/raw/Sample - Superstore.xls
-```
-
-The script expects the `Orders` sheet by default. If the sheet is not found, it falls back to the first sheet.
-
-### 5. Run the analysis
+**5. Run the analysis**
 
 ```bash
 python retail_revenue_profit_analysis.py
 ```
 
-The script will create/update the cleaned dataset and analysis outputs.
+That single command cleans the data, prints the KPIs and category breakdown straight to the terminal, saves every chart to `figures/`, saves every summary table to `tables/`, and writes the business insights report — all in one run.
 
----
+## 📋 Required Columns
 
-## 📤 Generated Outputs
+The script needs at least these columns to work (any naming style is fine, they get standardized automatically):
 
-After a successful run, the project produces analytical assets such as:
+- Sales
+- Profit
+- Order Date
+- Product Name
+- Category
 
-```text
-data/cleaned/
-└── superstore_cleaned.csv
+Quantity and Discount are optional but recommended, and Order ID / Customer ID make the order and customer counts more accurate.
 
-tables/
-├── kpis.csv
-├── category_performance.csv
-├── top_20_products.csv
-├── monthly_performance.csv
-└── business_insights.txt
+## 📤 What You Get After Running It
 
-figures/
-├── 01_revenue_by_category.png
-├── 02_profit_by_category.png
-├── 03_top_products_by_revenue.png
-├── 04_monthly_revenue_profit_trend.png
-├── 05_correlation_heatmap.png
-├── 06_revenue_vs_profit.png
-└── interactive_category_performance.html
-```
+| Output | Location |
+|---|---|
+| Cleaned dataset | `data/cleaned/superstore_cleaned.csv` |
+| Key performance indicators | `tables/kpis.csv` |
+| Category performance table | `tables/category_performance.csv` |
+| Top 20 products by revenue | `tables/top_20_products.csv` |
+| Monthly performance table | `tables/monthly_performance.csv` |
+| Plain-English business report | `tables/business_insights.txt` |
+| 6 static charts | `figures/*.png` |
+| 1 interactive chart | `figures/interactive_category_performance.html` |
 
----
+## 🔮 Future Improvements
 
-## 📁 Supporting Files
+- Break the analysis down further by region and customer segment
+- Add a forecasting module to project next month's revenue
+- Wrap the whole pipeline in a Streamlit dashboard for non-technical users
+- Add automated PDF export of the business insights report
+- Support multi-year comparison views
 
-### Python Script
-
-The main reproducible analysis pipeline is:
-
-```text
-retail_revenue_profit_analysis.py
-```
-
-### Report
-
-The final project report is stored at:
-
-```text
-reports/retail_revenue_profit_report.pdf
-```
-
-### Requirements
-
-Python dependencies are listed in:
-
-```text
-requirements.txt
-```
-
----
-
-## 🔁 Reproducibility
-
-The project is designed so that the analysis can be reproduced from the raw dataset.
-
-The main pipeline:
-
-1. Loads the raw dataset.
-2. Validates required columns.
-3. Cleans and transforms the data.
-4. Creates analytical features.
-5. Calculates KPIs.
-6. Generates category, product, and monthly summaries.
-7. Produces visualizations.
-8. Generates business insights.
-9. Saves the resulting datasets and visualizations to the project directories.
-
-This approach keeps the analysis repeatable instead of relying on manually edited results.
-
----
-
-## ⚠️ Important Data Note
-
-The numerical results are intentionally **not hard-coded in this README**.
-
-They are calculated directly from the dataset when the analysis script runs. This prevents the documentation from becoming inconsistent with the actual data and makes the repository easier to reproduce with the intended input dataset.
-
----
-
-## 📌 Project Status
-
-**Status:** Completed
-
-The repository contains the complete analysis workflow, source code, analytical outputs, visualizations, notebook, and project report.
-
----
-
-## 👨‍💻 Author
+## ✍️ Author
 
 **Abdul Moiz**
 
-Computer Science Student | Python | Data Analytics | Machine Learning
+📧 Email: abdulmmoiz886@gmail.com
 
----
+🔗 LinkedIn: https://www.linkedin.com/in/abdulmoiz28/
 
-## ⭐ Why This Project Matters
-
-This project demonstrates more than basic Python plotting. It shows an end-to-end data analytics workflow involving:
-
-**Data Preparation → Analytical Thinking → KPI Development → Business Analysis → Visualization → Insight Generation**
-
-The main focus is to turn raw retail transaction data into information that can support better decisions around **products, categories, profitability, discounts, and business trends**.
-
----
-
-## 📄 License
-
-This project is intended for **educational, portfolio, and data-analysis purposes**.
+💻 GitHub: https://github.com/Dev-Moiz886
