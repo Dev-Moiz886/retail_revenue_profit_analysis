@@ -1,0 +1,15 @@
+RETAIL REVENUE & PROFIT ANALYSIS - BUSINESS INSIGHTS
+=======================================================
+- Total revenue is $2,326,534 and total profit is $292,297 (12.6% overall margin).
+- Technology is the highest-profit category at $146,543 with a 17.4% margin.
+- Canon imageCLASS 2200 Advanced Copier is the top product by revenue at $61,600; worth checking whether its margin justifies more promotion.
+- Furniture has the lowest total profit ($19,730). Look at its discounts, costs, and product mix before pushing more marketing spend there.
+- Loss-making order lines make up 20.3% of revenue. Worth auditing discounts and fulfilment costs on these.
+- Revenue moved +486.7% from 2023-01 to 2026-12. Check the monthly chart for seasonal spikes/dips before forecasting anything off this.
+
+RECOMMENDED ACTIONS
+1. Put inventory and campaign budget behind the consistently high-profit categories/products.
+2. Set discount guardrails for loss-making products and dig into the negative-profit orders.
+3. Double check low-margin, high-revenue products - revenue alone doesn't mean they're worth it.
+4. Plan inventory/marketing around the recurring monthly and quarterly demand patterns.
+5. Break this down further by region, segment, and sub-category before touching pricing.
