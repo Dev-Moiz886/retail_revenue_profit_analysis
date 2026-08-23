@@ -29,7 +29,7 @@ This project handles that entire journey — from a messy `.xls`/`.xlsx`/`.csv` 
 - **🌐 One Interactive Plotly Chart** — an HTML chart you can open in a browser and hover through, perfect for presentations or a portfolio.
 - **🩺 Auto-Generated Business Insights** — the script writes an actual insights report (`business_insights.txt`) in plain language, complete with recommended next actions, not just raw numbers.
 
-## ⚙️ How The Pipeline Works
+## ⚙️ Working Process
 
 **1. Load the raw file**
 The script reads the dataset from `data/raw/`, works with `.csv`, `.xlsx`, or `.xls`, and falls back to the first sheet if the expected sheet name isn't found.
@@ -135,15 +135,6 @@ Here's what a run through the pipeline actually produces on a Superstore-style d
 
 ![Revenue vs Profit Scatter](figures/relationships/06_revenue_vs_profit.png)
 
-## 🩺 Auto-Generated Business Insights
-
-This is the part that makes the project feel less like a script and more like an analyst. Once every number is calculated, the pipeline writes a short report straight into `tables/business_insights.txt`. A sample from a real run looks like this:
-
-- Total revenue is $861,819 and total profit is $46,736 (5.4% overall margin).
-- Technology is the highest-profit category, generating $55,799 at an 11.5% margin.
-- Furniture has the lowest total profit at -$23,594 — its discounts and product mix need a closer look before more marketing spend goes there.
-- Loss-making order lines make up 36.7% of total revenue, which is a big enough chunk to justify auditing discount policy.
-- The report closes with five concrete recommended actions, from setting discount guardrails to breaking the analysis down further by region and segment.
 
 ## 📦 Installation
 
